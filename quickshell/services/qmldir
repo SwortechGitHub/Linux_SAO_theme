@@ -1,0 +1,3 @@
+singleton S_theme 1.0 S_theme.qml
+singleton S_notif 1.0 S_notif.qml
+singleton S_time 1.0 S_time.qml
