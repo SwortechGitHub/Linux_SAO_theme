@@ -20,9 +20,9 @@ PanelWindow {
     Text {
         id: clock
         anchors.centerIn: parent
-        text: S_time.time
+        text: Time.time
 
-        font: S_theme.clockFont
+        font: Theme.clockFont
         color: Qt.rgba(1, 1, 1, 0.6)
     }
 }

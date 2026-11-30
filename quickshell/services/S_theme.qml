@@ -3,31 +3,38 @@ import Quickshell
 import QtQuick
 
 Singleton {
+    FontLoader {
+        id: saoFont
+        source: "/home/swortech/.local/share/fonts/sao-ui/SAOUITT-Regular.ttf"
+    }
     readonly property font textFont: Qt.font({
-        family: "SAOUI",
+        family: saoFont.name,
         pixelSize: 20,
-        weight: 300
+        weight: Font.Normal
     })
+
     readonly property font titleFont: Qt.font({
-        family: "SAOUI",
+        family: saoFont.name,
         pixelSize: 20,
-        weight: 800
+        weight: Font.Bold
     })
+
     readonly property font subFont: Qt.font({
-        family: "SAOUI",
+        family: saoFont.name,
         pixelSize: 20,
-        weight: 100
+        weight: Font.Normal
     })
+
     readonly property font clockFont: Qt.font({
-        family: "SAOUI",
+        family: saoFont.name,
         pixelSize: 60,
-        weight: 100
+        weight: Font.NNormal
     })
 
     // Colors & Styling
     readonly property color textColor: "#626262"
     readonly property color titleColor: "#626262"
-    readonly property color subTextColor: "#acacac"
+    readonly property color subTextColor: '#6b6b6b'//"#acacac"
 
     readonly property color bgColor: "#f8f2f2f2"
     readonly property color borderColor: "#adadad"
@@ -49,4 +56,5 @@ Singleton {
     readonly property int openSpeed: 500
         //nav
         readonly property int navItemSize: 75
+    readonly property string wallpaper: "SAO.png"
 }

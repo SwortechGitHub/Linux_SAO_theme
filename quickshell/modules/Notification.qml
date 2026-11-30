@@ -5,6 +5,9 @@ import QtQuick
 import "../services"
 import "../components"
 
+//systemctl --user disable --now dunst
+//systemctl --user mask dunst
+
 Scope {
     NotificationServer {
         id: notifServer
@@ -75,8 +78,8 @@ Scope {
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.Wrap
                         text: win.modelData.body
-                        font: S_theme.subFont
-                        color: S_theme.subTextColor
+                        font: Theme.subFont
+                        color: Theme.subTextColor
                     }
                 }
 

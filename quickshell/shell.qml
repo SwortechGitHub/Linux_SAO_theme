@@ -5,4 +5,5 @@ ShellRoot {
     Clock {}
     Notification {}
     Nav{}
+    Background{}
 }

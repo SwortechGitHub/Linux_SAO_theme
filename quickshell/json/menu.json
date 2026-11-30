@@ -1,0 +1,45 @@
+{
+    "appearance": {
+        "theme": "dark",
+        "opacity": 0.95,
+        "radius": 12
+    },
+    "menus": [
+        {
+            "id": "apps",
+            "label": "Apps",
+            "icon": "applications-all",
+            "items": [
+                { "type": "command", "label": "Terminal", "icon": "utilities-terminal", "command": "kitty" }
+            ]
+        },
+        {
+            "id": "settings",
+            "label": "Settings",
+            "icon": "preferences-system",
+            "items": [
+                { "type": "module", "label": "Wi-Fi",      "icon": "network-wireless",   "module": "wifi" },
+                { "type": "module", "label": "Appearance", "icon": "preferences-desktop-theme", "module": "appearance" },
+                { "type": "module", "label": "Menus",      "icon": "view-list-details",  "module": "menus" }
+            ]
+        },
+        {
+            "id": "localFiles",
+            "label": "Files",
+            "icon": "folder",
+            "items": [
+                { "type": "path", "label": "Downloads", "icon": "folder-download", "path": "~/Downloads" }
+            ]
+        },
+        {
+            "id": "internet",
+            "label": "Internet",
+            "icon": "applications-internet",
+            "items": [
+                { "type": "command", "label": "Discord", "icon": "discord", "command": "discord" },
+                { "type": "command", "label": "Blip",    "icon": "blip",    "command": "blip" },
+                { "type": "command", "label": "Firefox", "icon": "firefox", "command": "firefox" }
+            ]
+        }
+    ]
+}

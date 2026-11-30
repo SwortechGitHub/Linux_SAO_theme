@@ -11,7 +11,7 @@ import QtQuick.Shapes
 import "../services"
 
 Row {
-    y: -S_theme.itemSize
+    y: -Theme.itemSize
     property alias items: list.items
 
 
@@ -67,9 +67,21 @@ Row {
             property: "step"
             from: 0
             to: list.endStep
-            duration: S_theme.openSpeed
+            duration: 800
             easing.type: Easing.OutCubic
         }
+        Behavior on position {
+            NumberAnimation {
+                duration: 200;
+                easing.type: Easing.OutCubic
+            }
+            }
+        Connections {
+            target: root
+            function onVisibleChanged() {
+                if (root.visible) openAnim.restart()
+            }
+            }
         Component.onCompleted: openAnim.restart()
 
         WheelHandler {

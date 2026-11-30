@@ -4,10 +4,10 @@ import "../services"
 Item {
     id: root
     property list<string> items
-    property real endStep: S_theme.itemSize + S_theme.itemSpacing
+    property real endStep: Theme.itemSize + Theme.itemSpacing
     property real step: endStep
 
-    readonly property int itemHeight: S_theme.itemSize
+    readonly property int itemHeight: Theme.itemSize
     readonly property int count: items.length
 
     property real scroll: 1
@@ -22,13 +22,13 @@ Item {
     readonly property int selected:
         count > 0 ? ((Math.round(scroll) % count) + count) % count : 0
 
-    implicitHeight: 3 * S_theme.itemSize + S_theme.itemSpacing
+    implicitHeight: 3 * Theme.itemSize + Theme.itemSpacing
     width: parent.width
     clip: true
 
     NumberAnimation on step {
         from: 0; to: endStep
-        duration: S_theme.openSpeed
+        duration: Theme.openSpeed
         easing.type: Easing.InCubic
     }
 

@@ -28,22 +28,24 @@ Scope{
             anchors.centerIn: parent
             color: "transparent"
 
-            property list<string> items: ["App","Config","Folder","Message"]
+            readonly property var menus: Menu.menus
+            readonly property int count: menus.length
 
-            readonly property real endStep: S_theme.navItemSize + S_theme.itemSpacing
+            readonly property real endStep: Theme.navItemSize + Theme.itemSpacing
             property real step: endStep
 
-            readonly property int itemHeight: S_theme.navItemSize
-            readonly property int count: items.length
+            readonly property int itemHeight: Theme.navItemSize
 
             property real scroll: 0
             property real position: scroll
 
             readonly property int selected:
                 count > 0 ? ((Math.round(scroll) % count) + count) % count : 0
+            readonly property var currentItems:
+                (menus[selected] && menus[selected].items) ? menus[selected].items : []
 
-            implicitHeight: count * endStep - S_theme.itemSpacing
-            width: S_theme.navItemSize
+            implicitHeight: count * endStep - Theme.itemSpacing
+            width: Theme.navItemSize
 
             //Animations
             NumberAnimation {
@@ -52,7 +54,7 @@ Scope{
                 property: "step"
                 from: 0
                 to: list.endStep
-                duration: S_theme.openSpeed
+                duration: Theme.openSpeed
                 easing.type: Easing.OutCubic
                 }
             Behavior on position {
@@ -102,11 +104,11 @@ Scope{
                     }
 
                     Repeater {
-                        model: list.items
+                        model: list.menus
 
                         VectorImage {
                             required property int index
-                            required property string modelData
+                            required property var modelData
                             readonly property real d: list.offsetOf(index)
 
                             width: list.width
@@ -116,7 +118,7 @@ Scope{
                             
                             preferredRendererType: VectorImage.CurveRenderer
                             fillMode: VectorImage.PreserveAspectFit
-                            source: "../images/" + modelData + (Math.abs(d) < 0.5 ? "_on.svg" : ".svg")
+                            source: "../images/" + modelData.icon + (Math.abs(d) < 0.5 ? "_on.svg" : ".svg")
 
                             //Extra QoL
                             TapHandler {
@@ -132,7 +134,7 @@ Scope{
                     width: 200*2
                     spacing: 30
                     SubMenu{
-                        items: ["1","2","3","4"]
+                        items: list.currentItems.map(i => i.label)
                     }
 
                     SubMenu{
